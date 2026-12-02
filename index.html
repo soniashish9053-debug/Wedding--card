@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>शुभ विवाह निमंत्रण | सलोनी संग रोहित</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Royal Hindi Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Rozha+One&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Traditional Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --maroon-dark: #4A0814;
+            --maroon-main: #6B0F1A;
+            --crimson: #8B0000;
+            --gold-primary: #D4AF37;
+            --gold-light: #F3E5AB;
+            --gold-shine: #FFD700;
+            --ivory-bg: #FFFDF7;
+            --cream-card: #FFF9EB;
+        }
+
+        body {
+            font-family: 'Tiro Devanagari Hindi', serif;
+            background-color: var(--ivory-bg);
+            color: #2D0A10;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(rgba(212, 175, 55, 0.12) 1px, transparent 1px),
+                radial-gradient(rgba(107, 15, 26, 0.06) 1px, var(--ivory-bg) 1px);
+            background-size: 28px 28px;
+            background-position: 0 0, 14px 14px;
+        }
+
+        .font-royal {
+            font-family: 'Rozha One', serif;
+        }
+
+        .font-sans-clean {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Gold Shimmer Text */
+        .gold-text {
+            background: linear-gradient(135deg, #B8860B 0%, #FFD700 45%, #D4AF37 70%, #996515 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0px 2px 10px rgba(212, 175, 55, 0.15);
+        }
+
+        /* Ornate Royal Border Frame */
+        .royal-frame {
+            border: 2px solid var(--gold-primary);
+            box-shadow: 
+                0 0 0 4px var(--ivory-bg),
+                0 0 0 6px var(--maroon-main),
+                0 15px 35px rgba(74, 8, 20, 0.15);
+            position: relative;
+        }
+
+        .royal-card {
+            background: linear-gradient(145deg, #FFFFFF 0%, var(--cream-card) 100%);
+            border: 1.5px solid rgba(212, 175, 55, 0.65);
+            box-shadow: 0 8px 25px rgba(107, 15, 26, 0.08);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .royal-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 30px rgba(107, 15, 26, 0.16);
+        }
+
+        /* Mandala Rotation */
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .mandala-spin {
+            animation: spinSlow 45s linear infinite;
+        }
+
+        /* Floating Petals / Sparkles Canvas */
+        #petal-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 40;
+        }
+
+        /* Entrance Curtain Animation */
+        #curtain-overlay {
+            background: radial-gradient(circle at center, #7A1120 0%, #3D050E 100%);
+            transition: opacity 0.9s ease, transform 1s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+        #curtain-overlay.opened {
+            opacity: 0;
+            transform: scale(1.08);
+            pointer-events: none;
+        }
+
+        /* Pulse Glow on Seal Button */
+        @keyframes sealPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.65); }
+            50% { box-shadow: 0 0 0 16px rgba(255, 215, 0, 0); }
+        }
+        .seal-btn {
+            animation: sealPulse 2.2s infinite;
+        }
+
+        /* Divider Motif */
+        .ornament-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        .ornament-divider::before,
+        .ornament-divider::after {
+            content: "";
+            height: 1.5px;
+            flex: 1;
+            max-width: 110px;
+            background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-red-950">
+
+    <!-- Floating Golden Petals & Sparkles Canvas -->
+    <canvas id="petal-canvas"></canvas>
+
+    <!-- ENTRANCE ENVELOPE / CURTAIN OVERLAY -->
+    <div id="curtain-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-6 text-center text-amber-100">
+        <!-- Decorative Corner SVG -->
+        <div class="max-w-md w-full border-2 border-amber-400/60 rounded-3xl p-8 bg-black/25 backdrop-blur-sm relative overflow-hidden">
+            <!-- Rotating Subtle Mandala Background -->
+            <svg class="w-64 h-64 text-amber-400/10 absolute -top-20 -right-20 mandala-spin" viewBox="0 0 200 200" fill="currentColor">
+                <path d="M100 10 L112 45 L145 28 L135 63 L172 68 L145 92 L175 115 L138 122 L152 156 L118 142 L110 178 L90 146 L62 172 L65 135 L30 145 L50 113 L18 100 L50 87 L30 55 L65 65 L62 28 L90 54 Z"/>
+            </svg>
+
+            <!-- Ganesha Invocation -->
+            <div class="mb-3">
+                <span class="inline-block px-4 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-sm tracking-wider">
+                    ॥ श्री गणेशाय नमः ॥
+                </span>
+            </div>
+
+            <!-- Swastik / Kalash Icon -->
+            <div class="w-20 h-20 mx-auto my-4 rounded-full bg-gradient-to-br from-amber-300 via-amber-500 to-amber-700 p-0.5 shadow-xl">
+                <div class="w-full h-full rounded-full bg-[#4A0814] flex items-center justify-center">
+                    <span class="text-4xl text-amber-300 font-royal">ॐ</span>
+                </div>
+            </div>
+
+            <p class="text-amber-200/90 text-sm mb-1">पावन परिणय निमंत्रण</p>
+            <h1 class="font-royal text-3xl sm:text-4xl text-amber-300 tracking-wide my-2">
+                सलोनी <span class="text-xl text-amber-100 mx-1">संग</span> रोहित
+            </h1>
+            <p class="text-amber-100/80 text-sm mb-7">शुक्रवार, 11 दिसम्बर 2026 • अकोढ़ी गोला (रोहतास)</p>
+
+            <button id="open-invite-btn" class="seal-btn w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 text-[#4A0814] font-bold text-lg shadow-2xl hover:scale-105 active:scale-95 transition transform cursor-pointer flex items-center justify-center gap-2 mx-auto">
+                <i class="fa-solid fa-envelope-open-text"></i>
+                <span>निमंत्रण खोलें</span>
+            </button>
+            <p class="text-xs text-amber-200/60 mt-4">सुमधुर शहनाई संगीत के साथ कार्ड खोलने के लिए बटन दबाएँ</p>
+        </div>
+    </div>
+
+    <!-- FLOATING MUSIC TOGGLE BUTTON -->
+    <button id="music-toggle-btn" title="शहनाई संगीत चालू/बंद करें" class="fixed bottom-5 right-5 z-30 w-12 h-12 rounded-full bg-[#6B0F1A] border-2 border-amber-400 text-amber-300 shadow-xl flex items-center justify-center hover:scale-110 transition cursor-pointer">
+        <i id="music-icon" class="fa-solid fa-volume-xmark text-lg"></i>
+    </button>
+
+    <!-- TOAST NOTIFICATION BOX (No alert() used) -->
+    <div id="toast-box" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 hidden bg-[#4A0814] text-amber-200 border border-amber-400 px-5 py-3 rounded-full shadow-2xl text-sm flex items-center gap-2 transition-all">
+        <i class="fa-solid fa-circle-check text-amber-400"></i>
+        <span id="toast-msg">संदेश</span>
+    </div>
+
+    <!-- MAIN WEDDING INVITATION CONTAINER -->
+    <main class="max-w-3xl mx-auto px-3 sm:px-6 py-6 sm:py-10 relative z-10">
+        
+        <div class="royal-frame rounded-3xl bg-[#FFFDF7]/95 p-5 sm:p-10 overflow-hidden">
+            
+            <!-- Top Corner Ornamental Flourishes -->
+            <div class="flex justify-between items-start text-amber-600/80 mb-2">
+                <i class="fa-solid fa-dharmachakra text-2xl sm:text-3xl mandala-spin"></i>
+                <div class="text-center px-2">
+                    <p class="text-lg sm:text-xl font-bold text-[#8B0000] tracking-wide">॥ श्री गणेशाय नमः ॥</p>
+                    <p class="text-xs sm:text-sm text-[#5A0E1B] mt-1 leading-relaxed font-medium">
+                        मंगलम् भगवान विष्णु, मंगलम् गरूड़ध्वज ।<br>
+                        मंगलम् पुण्डरीकाक्षः, मंगलाय तनोऽहरी ॥
+                    </p>
+                </div>
+                <i class="fa-solid fa-dharmachakra text-2xl sm:text-3xl mandala-spin"></i>
+            </div>
+
+            <div class="ornament-divider my-5">
+                <span class="text-amber-600 text-lg">❖ ॐ ❖</span>
+            </div>
+
+            <!-- Divine Blessing Header -->
+            <div class="text-center mb-6">
+                <p class="inline-block px-4 py-1.5 rounded-full bg-amber-100/80 border border-amber-300 text-[#6B0F1A] text-sm sm:text-base font-semibold">
+                    हमारी स्वामिनी श्री राधा रानी की असीम अनुकम्पा से,
+                </p>
+            </div>
+
+            <!-- BRIDE & GROOM GRAND SECTION -->
+            <section class="text-center my-6">
+                <!-- BRIDE CARD -->
+                <div class="royal-card rounded-2xl p-5 sm:p-7 mb-4 relative">
+                    <span class="inline-block text-xs uppercase tracking-widest px-3 py-0.5 rounded-full bg-[#6B0F1A] text-amber-200 mb-2">
+                        सौभाग्यकांक्षिणी (वधू)
+                    </span>
+                    <h2 class="font-royal text-3xl sm:text-4xl text-[#8B0000] mb-3">
+                        आयुष्मती कुमारी सलोनी सोनी
+                    </h2>
+                    <div class="space-y-1.5 text-sm sm:text-base text-stone-800 leading-relaxed">
+                        <p><span class="font-bold text-[#6B0F1A]">सुपौत्री —</span> श्री कृष्णा सेठ एवं श्रीमती देवन्ती देवी</p>
+                        <p><span class="font-bold text-[#6B0F1A]">सुपुत्री —</span> श्री संतोष कुमार सोनी एवं श्रीमती रंजु देवी</p>
+                        <p class="text-xs sm:text-sm text-stone-700 pt-1 flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-location-dot text-[#8B0000]"></i>
+                            <span>ग्राम+पो०- अकोढ़ी गोला (प्रेमनगर), बाँक, जिला- रोहतास (बिहार)</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- SANG (संग) EMBLEM -->
+                <div class="my-3 flex items-center justify-center">
+                    <div class="w-16 h-16 rounded-full bg-gradient-to-br from-[#8B0000] to-[#4A0814] border-2 border-amber-400 shadow-lg flex items-center justify-center transform rotate-3 hover:rotate-0 transition">
+                        <span class="font-royal text-2xl text-amber-300">संग</span>
+                    </div>
+                </div>
+
+                <!-- GROOM CARD -->
+                <div class="royal-card rounded-2xl p-5 sm:p-7 mt-4 relative">
+                    <span class="inline-block text-xs uppercase tracking-widest px-3 py-0.5 rounded-full bg-[#6B0F1A] text-amber-200 mb-2">
+                        चिरंजीवी (वर)
+                    </span>
+                    <h2 class="font-royal text-3xl sm:text-4xl text-[#8B0000] mb-1">
+                        आयुष्मान् रोहित कुमार सोनी
+                    </h2>
+                    <p class="text-base sm:text-lg font-semibold text-amber-800 mb-3">(पंकज सोनी)</p>
+                    <div class="space-y-1.5 text-sm sm:text-base text-stone-800 leading-relaxed">
+                        <p><span class="font-bold text-[#6B0F1A]">सुपौत्र —</span> स्मृतिशेष विश्वनाथ सेठ एवं बिशुनदेई कुँवर</p>
+                        <p><span class="font-bold text-[#6B0F1A]">सुपुत्र —</span> श्री रामराज सेठ एवं श्रीमती रीना देवी</p>
+                        <p class="text-xs sm:text-sm text-stone-700 pt-1 flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-location-dot text-[#8B0000]"></i>
+                            <span>ग्राम+पो०- खिड़कीघाट, सासाराम, जिला- रोहतास (बिहार)</span>
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- INVITATION MESSAGE -->
+            <section class="text-center my-8 px-2">
+                <div class="inline-block bg-gradient-to-r from-[#6B0F1A] via-[#8B0000] to-[#6B0F1A] text-amber-200 px-6 py-2 rounded-full border border-amber-400 shadow-md mb-4">
+                    <h3 class="font-royal text-xl sm:text-2xl tracking-wider">॥ के पावन परिणय ॥</h3>
+                </div>
+                <p class="text-base sm:text-lg text-[#3D050E] font-medium leading-relaxed max-w-xl mx-auto">
+                    के मधुर पलों पर पधार कर अपने आशीष से वर-कन्या के भावी जीवन को ज्योर्तिमय कर हमें अनुगृहीत करें।
+                </p>
+            </section>
+
+            <!-- LIVE COUNTDOWN TIMER -->
+            <section class="my-8 bg-gradient-to-br from-[#5A0E1B] to-[#3B0610] rounded-2xl p-5 sm:p-6 text-center border-2 border-amber-400/80 shadow-xl text-amber-100">
+                <p class="text-xs sm:text-sm uppercase tracking-widest text-amber-300 mb-1">शुभ विवाह में शेष समय</p>
+                <h4 class="font-royal text-xl sm:text-2xl text-white mb-4">शुक्रवार, 11 दिसम्बर 2026</h4>
+                <div id="countdown-grid" class="grid grid-cols-4 gap-2 sm:gap-4 max-w-md mx-auto">
+                    <div class="bg-black/35 border border-amber-400/40 rounded-xl p-2.5 sm:p-3">
+                        <span id="cd-days" class="block font-sans-clean text-2xl sm:text-3xl font-bold text-amber-300">00</span>
+                        <span class="text-xs text-amber-100/80">दिन</span>
+                    </div>
+                    <div class="bg-black/35 border border-amber-400/40 rounded-xl p-2.5 sm:p-3">
+                        <span id="cd-hours" class="block font-sans-clean text-2xl sm:text-3xl font-bold text-amber-300">00</span>
+                        <span class="text-xs text-amber-100/80">घंटे</span>
+                    </div>
+                    <div class="bg-black/35 border border-amber-400/40 rounded-xl p-2.5 sm:p-3">
+                        <span id="cd-mins" class="block font-sans-clean text-2xl sm:text-3xl font-bold text-amber-300">00</span>
+                        <span class="text-xs text-amber-100/80">मिनट</span>
+                    </div>
+                    <div class="bg-black/35 border border-amber-400/40 rounded-xl p-2.5 sm:p-3">
+                        <span id="cd-secs" class="block font-sans-clean text-2xl sm:text-3xl font-bold text-amber-300">00</span>
+                        <span class="text-xs text-amber-100/80">सेकंड</span>
+                    </div>
+                </div>
+            </section>
+
+            <div class="ornament-divider my-7">
+                <span class="font-royal text-2xl text-[#8B0000]">वैवाहिक कार्यक्रम</span>
+            </div>
+
+            <!-- WEDDING EVENTS SCHEDULE (वैवाहिक कार्यक्रम) -->
+            <section class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6">
+                <!-- Event 1: धनवट्टी -->
+                <div class="royal-card rounded-2xl p-5 text-center border-t-4 border-t-[#8B0000]">
+                    <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-amber-100 border border-amber-400 flex items-center justify-center text-[#8B0000] text-xl">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+                    <h4 class="font-royal text-2xl text-[#6B0F1A] mb-1">धनवट्टी</h4>
+                    <p class="font-sans-clean font-semibold text-base text-amber-800">07-12-2026</p>
+                    <p class="text-sm font-medium text-stone-700 mt-0.5">सोमवार</p>
+                </div>
+
+                <!-- Event 2: मेहंदी संगीत -->
+                <div class="royal-card rounded-2xl p-5 text-center border-t-4 border-t-emerald-700">
+                    <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-emerald-50 border border-emerald-400 flex items-center justify-center text-emerald-800 text-xl">
+                        <i class="fa-solid fa-music"></i>
+                    </div>
+                    <h4 class="font-royal text-2xl text-[#6B0F1A] mb-1">मेहंदी संगीत</h4>
+                    <p class="font-sans-clean font-semibold text-base text-amber-800">10-12-2026</p>
+                    <p class="text-sm font-medium text-stone-700 mt-0.5">गुरूवार</p>
+                </div>
+
+                <!-- Event 3: हल्दी मण्डप -->
+                <div class="royal-card rounded-2xl p-5 text-center border-t-4 border-t-amber-500">
+                    <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-yellow-100 border border-amber-500 flex items-center justify-center text-amber-700 text-xl">
+                        <i class="fa-solid fa-sun"></i>
+                    </div>
+                    <h4 class="font-royal text-2xl text-[#6B0F1A] mb-1">हल्दी मण्डप</h4>
+                    <p class="font-sans-clean font-semibold text-base text-amber-800">11-12-2026</p>
+                    <p class="text-sm font-medium text-stone-700 mt-0.5">शुक्रवार</p>
+                </div>
+
+                <!-- Event 4: शुभ विवाह -->
+                <div class="royal-card rounded-2xl p-5 text-center border-t-4 border-t-[#8B0000] bg-gradient-to-b from-amber-50 to-orange-50/70">
+                    <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-[#8B0000] border border-amber-300 flex items-center justify-center text-amber-300 text-xl">
+                        <i class="fa-solid fa-fire-flame-curved"></i>
+                    </div>
+                    <h4 class="font-royal text-2xl text-[#8B0000] mb-1">शुभ विवाह</h4>
+                    <p class="font-sans-clean font-bold text-base text-[#6B0F1A]">11-12-2026</p>
+                    <p class="text-sm font-semibold text-stone-800 mt-0.5">शुक्रवार</p>
+                </div>
+            </section>
+
+            <!-- VENUE SECTION (कार्यक्रम स्थल) -->
+            <section class="my-8 royal-card rounded-2xl p-6 text-center bg-amber-50/60">
+                <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-[#6B0F1A] text-amber-200 text-sm font-semibold mb-3">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    <span>कार्यक्रम स्थल</span>
+                </div>
+                <p class="text-base sm:text-lg text-[#2D0A10] leading-relaxed font-medium mb-4">
+                    <span class="font-bold text-[#8B0000]">नोट —</span> समस्त वैवाहिक कार्यक्रम हमारे नये आवास<br>
+                    <span class="font-royal text-2xl text-[#6B0F1A] block my-1">“माँ विंध्य निवास”</span>
+                    प्रेमनगर, अकोढ़ी गोला (जिला- रोहतास, बिहार) से सम्पन्न होगा।
+                </p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Akorhi+Gola,+Rohtas,+Bihar" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#6B0F1A] to-[#8B0000] text-amber-200 border border-amber-400 font-semibold text-sm sm:text-base shadow-md hover:shadow-lg hover:scale-105 transition">
+                    <i class="fa-solid fa-location-arrow text-amber-300"></i>
+                    <span>Google Maps पर लोकेशन देखें</span>
+                </a>
+            </section>
+
+            <!-- POETIC VERSE & BAL AAGRAH (बाल आग्रह) -->
+            <section class="my-8 space-y-5">
+                <!-- Poetic Couple Verse -->
+                <div class="rounded-2xl p-5 bg-gradient-to-r from-amber-100/70 via-amber-50 to-amber-100/70 border border-amber-300 text-center">
+                    <p class="text-base sm:text-lg italic text-[#5A0E1B] leading-relaxed font-medium">
+                        “दो माता-पिता के आज्ञा से दो राही हाथ मिलाये हैं।<br>
+                        आजीवन साथ निभाने की सन्मुख समाज मे आए हैं॥”
+                    </p>
+                </div>
+
+                <!-- Bal Aagrah Card -->
+                <div class="royal-card rounded-2xl p-5 sm:p-6 text-center border-2 border-dashed border-amber-500 relative">
+                    <span class="inline-block px-4 py-1 rounded-full bg-amber-500 text-[#3D050E] font-bold text-sm mb-3 shadow-sm">
+                        ✦ बाल आग्रह ✦
+                    </span>
+                    <p class="text-base sm:text-lg text-stone-800 leading-relaxed">
+                        “ठण्ड़ी का मौसम है, ठण्डी से ना घबराना जी,<br>
+                        मेरी बुआ की शादी में जरूर से जरूर आना जी.... ठीक है.....”
+                    </p>
+                    <p class="font-royal text-xl text-[#8B0000] mt-3">
+                        — ईशानी सोनी (तनुश्री)
+                    </p>
+                </div>
+            </section>
+
+            <div class="ornament-divider my-7">
+                <span class="font-royal text-2xl text-[#8B0000]">स्नेही परिजन</span>
+            </div>
+
+            <!-- FAMILY & HOSTS DETAILS -->
+            <section class="space-y-4 text-center">
+                <!-- Darshanabhilashi -->
+                <div class="royal-card rounded-2xl p-5">
+                    <h4 class="font-royal text-xl text-[#8B0000] mb-2 border-b border-amber-200 pb-1.5 inline-block px-4">
+                        दर्शनाभिलाषी
+                    </h4>
+                    <p class="text-sm sm:text-base text-stone-800 leading-relaxed">
+                        सर्वश्री ओमप्रकाश सोनी, मनोज सोनी, काशीनाथ सोनी, सुदामा सोनी, बैजनाथ सोनी, राजन सोनी, सुरज, दिपक, रिशु, विश्वजीत, विशाल, आकाश एवं समस्त सोनी परिवार।
+                    </p>
+                </div>
+
+                <!-- Swagatankanshi & Aakankshi Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="royal-card rounded-2xl p-5">
+                        <h4 class="font-royal text-xl text-[#8B0000] mb-2 border-b border-amber-200 pb-1.5 inline-block px-4">
+                            स्वागताकांक्षी
+                        </h4>
+                        <p class="text-sm sm:text-base text-stone-800 leading-relaxed">
+                            भाई- आशिष सोनी, आदर्श सोनी,<br>
+                            खुशी सोनी (बहन), राकेश रंजन,<br>
+                            गोविन्द सोनी, विवेक सोनी
+                        </p>
+                    </div>
+
+                    <div class="royal-card rounded-2xl p-5 flex flex-col justify-center">
+                        <h4 class="font-royal text-xl text-[#8B0000] mb-2 border-b border-amber-200 pb-1.5 inline-block px-4 mx-auto">
+                            आकांक्षी
+                        </h4>
+                        <p class="text-base sm:text-lg font-bold text-[#5A0E1B] leading-relaxed">
+                            श्री कृष्णा सेठ<br>
+                            श्री बलीराम सेठ
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- WHATSAPP SHARE & BLESSINGS SECTION -->
+            <section class="mt-9 pt-6 border-t-2 border-amber-300/70 text-center">
+                <h4 class="font-royal text-xl sm:text-2xl text-[#6B0F1A] mb-2">अतिथि सत्कार एवं शुभकामनाएँ</h4>
+                <p class="text-xs sm:text-sm text-stone-600 mb-5">इस निमंत्रण पत्र को WhatsApp पर साझा करें या वर-वधू को शुभकामना संदेश भेजें</p>
+                
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <button id="whatsapp-share-btn" class="w-full sm:w-auto px-6 py-3 rounded-full bg-green-600 hover:bg-green-700 text-white font-semibold text-sm sm:text-base shadow-md flex items-center justify-center gap-2 transition cursor-pointer">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span>WhatsApp पर कार्ड भेजें</span>
+                    </button>
+
+                    <button id="copy-link-btn" class="w-full sm:w-auto px-6 py-3 rounded-full bg-amber-100 hover:bg-amber-200 text-[#5A0E1B] border border-amber-400 font-semibold text-sm sm:text-base shadow-sm flex items-center justify-center gap-2 transition cursor-pointer">
+                        <i class="fa-solid fa-link"></i>
+                        <span>निमंत्रण संदेश कॉपी करें</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="mt-8 text-center text-xs text-stone-500">
+                <p>॥ शुभमस्तु ॥</p>
+            </footer>
+
+        </div>
+    </main>
+
+    <script>
+        // ==========================================
+        // 1. TOAST HELPER (No alert() used)
+        // ==========================================
+        function showToast(message) {
+            const toast = document.getElementById('toast-box');
+            const toastMsg = document.getElementById('toast-msg');
+            toastMsg.textContent = message;
+            toast.classList.remove('hidden');
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3200);
+        }
+
+        // ==========================================
+        // 2. SOFT TRADITIONAL MELODY (Web Audio API)
+        // ==========================================
+        let audioCtx = null;
+        let isPlaying = false;
+        let melodyInterval = null;
+
+        // Indian Raag Yaman / Kalyan inspired auspicious notes (Hz)
+        const notes = [261.63, 293.66, 329.63, 369.99, 392.00, 440.00, 493.88, 523.25];
+        const pattern = [0, 2, 4, 5, 7, 5, 4, 2, 3, 4, 2, 0];
+        let noteIdx = 0;
+
+        function playNextNote() {
+            if (!audioCtx || !isPlaying) return;
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'sine';
+            const freq = notes[pattern[noteIdx % pattern.length]];
+            osc.frequency.setValueAtTime(freq, now);
+
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(0.06, now + 0.12);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.85);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(now);
+            osc.stop(now + 0.9);
+            noteIdx++;
+        }
+
+        function toggleMusic(forcePlay = false) {
+            const icon = document.getElementById('music-icon');
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            if (forcePlay || !isPlaying) {
+                isPlaying = true;
+                icon.className = 'fa-solid fa-volume-high text-lg';
+                playNextNote();
+                clearInterval(melodyInterval);
+                melodyInterval = setInterval(playNextNote, 750);
+            } else {
+                isPlaying = false;
+                icon.className = 'fa-solid fa-volume-xmark text-lg';
+                clearInterval(melodyInterval);
+            }
+        }
+
+        document.getElementById('music-toggle-btn').addEventListener('click', () => toggleMusic());
+
+        // ==========================================
+        // 3. ENTRANCE CURTAIN & FLOWER SHOWER
+        // ==========================================
+        document.getElementById('open-invite-btn').addEventListener('click', () => {
+            const overlay = document.getElementById('curtain-overlay');
+            overlay.classList.add('opened');
+            toggleMusic(true);
+            burstPetals();
+            setTimeout(() => {
+                overlay.style.display = 'none';
+            }, 1000);
+        });
+
+        // ==========================================
+        // 4. LIVE COUNTDOWN TO 11-12-2026
+        // ==========================================
+        const weddingDate = new Date('2026-12-11T19:00:00+05:30').getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const diff = weddingDate - now;
+
+            if (diff <= 0) {
+                document.getElementById('cd-days').textContent = '00';
+                document.getElementById('cd-hours').textContent = '00';
+                document.getElementById('cd-mins').textContent = '00';
+                document.getElementById('cd-secs').textContent = '00';
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+            document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+            document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // ==========================================
+        // 5. WHATSAPP SHARE & COPY INVITATION
+        // ==========================================
+        const inviteSummaryText = 
+`॥ श्री गणेशाय नमः ॥
+स्नेहीजन,
+हमारी स्वामिनी श्री राधा रानी की असीम अनुकम्पा से,
+
+आयुष्मती कुमारी सलोनी सोनी
+(सुपुत्री- श्री संतोष कुमार सोनी एवं श्रीमती रंजु देवी, अकोढ़ी गोला)
+संग
+आयुष्मान् रोहित कुमार सोनी (पंकज सोनी)
+(सुपुत्र- श्री रामराज सेठ एवं श्रीमती रीना देवी, सासाराम)
+
+के पावन परिणय के मधुर पलों पर आप सपरिवार सादर आमंत्रित हैं।
+
+वैवाहिक कार्यक्रम:
+• धनवट्टी: 07-12-2026 (सोमवार)
+• मेहंदी संगीत: 10-12-2026 (गुरूवार)
+• हल्दी मण्डप एवं शुभ विवाह: 11-12-2026 (शुक्रवार)
+
+कार्यक्रम स्थल:
+“माँ विंध्य निवास”, प्रेमनगर, अकोढ़ी गोला, जिला- रोहतास (बिहार)
+लोकेशन: https://www.google.com/maps/search/?api=1&query=Akorhi+Gola,+Rohtas,+Bihar
+
+- दर्शनाभिलाषी: समस्त सोनी परिवार`;
+
+        document.getElementById('whatsapp-share-btn').addEventListener('click', () => {
+            const pageUrl = window.location.href.startsWith('http') ? `\n\nडिजिटल कार्ड देखें: ${window.location.href}` : '';
+            const fullText = encodeURIComponent(inviteSummaryText + pageUrl);
+            window.open(`https://api.whatsapp.com/send?text=${fullText}`, '_blank');
+        });
+
+        document.getElementById('copy-link-btn').addEventListener('click', () => {
+            const tempArea = document.createElement('textarea');
+            const pageUrl = window.location.href.startsWith('http') ? `\n\nडिजिटल कार्ड लिंक: ${window.location.href}` : '';
+            tempArea.value = inviteSummaryText + pageUrl;
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            try {
+                document.execCommand('copy');
+                showToast('निमंत्रण संदेश कॉपी हो गया! अब WhatsApp पर पेस्ट करें।');
+            } catch (err) {
+                showToast('कॉपी करने में समस्या आई।');
+            }
+            document.body.removeChild(tempArea);
+        });
+
+        // ==========================================
+        // 6. FLOATING MARIGOLD & ROSE PETALS CANVAS
+        // ==========================================
+        const canvas = document.getElementById('petal-canvas');
+        const ctx = canvas.getContext('2d');
+        let petals = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const petalColors = ['#D4AF37', '#FF9933', '#E63946', '#FFD166', '#B5179E'];
+
+        class Petal {
+            constructor(burst = false) {
+                this.reset(burst);
+            }
+            reset(burst = false) {
+                this.x = Math.random() * canvas.width;
+                this.y = burst ? Math.random() * canvas.height * 0.5 : -20;
+                this.size = Math.random() * 6 + 4;
+                this.speedY = Math.random() * 1.2 + 0.6;
+                this.speedX = Math.random() * 1 - 0.5;
+                this.angle = Math.random() * 360;
+                this.spin = Math.random() * 2 - 1;
+                this.color = petalColors[Math.floor(Math.random() * petalColors.length)];
+                this.opacity = Math.random() * 0.5 + 0.35;
+            }
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX + Math.sin(this.angle * Math.PI / 180) * 0.4;
+                this.angle += this.spin;
+                if (this.y > canvas.height + 20) {
+                    this.reset(false);
+                }
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.angle * Math.PI / 180);
+                ctx.globalAlpha = this.opacity;
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.ellipse(0, 0, this.size, this.size * 0.55, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        for (let i = 0; i < 28; i++) {
+            petals.push(new Petal(true));
+        }
+
+        function burstPetals() {
+            for (let i = 0; i < 25; i++) {
+                petals.push(new Petal(true));
+            }
+            setTimeout(() => {
+                petals = petals.slice(0, 28);
+            }, 4000);
+        }
+
+        function animatePetals() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            petals.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animatePetals);
+        }
+
+        window.onload = function () {
+            animatePetals();
+        };
+    </script>
+</body>
+</html>
